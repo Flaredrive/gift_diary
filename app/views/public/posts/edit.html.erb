@@ -17,7 +17,12 @@
   <%= f.file_field :image, accept: "image/*" %>
 
   <h4>カテゴリタグ</h4>
-  <%= f.text_field :category_tag_id %>
+  <% CategoryTag.all.each do |category_tag| %>
+    <label>
+      <%= f.radio_button :category_tag_id, category_tag.id %>
+      <%= category_tag.name %>
+    </label>
+  <% end %>
   
   <%= f.submit '保存' %>
   

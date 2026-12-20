@@ -1,0 +1,14 @@
+<div class="col-md-8 mx-auto">
+  <h1>ランキング</h1>
+  <%= form_with url: admin_posts_path, method: :get, class: "d-flex gap-2 align-items-center" do %>
+    <%= label_tag :q, "検索ワード", class: "visually-hidden" %>
+    <%= text_field_tag :q, params[:q], class: "form-control", placeholder: "検索ワード" %>
+    <button type="submit" class="btn btn-outline-primary" aria-label="検索">
+      <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>
+    </button>
+  <% end %>
+
+  <%= render "shared/post_filters", form_url: admin_posts_path %>
+  <%= render "shared/post_sort_links", path_for: ->(params) { admin_posts_path(params) } %>
+  <%= render "shared/post_cards", posts: @posts, post_path_for: ->(post) { admin_post_path(post) }, admin: true%>
+</div>

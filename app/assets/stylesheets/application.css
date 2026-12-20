@@ -2,6 +2,96 @@ body {
   background-image: asset-url("hoge.jpg");
 }
 
+details > summary {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  cursor: pointer;
+  list-style: none;
+}
+
+details > summary::-webkit-details-marker {
+  display: none;
+}
+
+details > summary::after {
+  content: "▶";
+}
+
+details[open] > summary::after {
+  content: "▼";
+}
+
+.star-rating {
+  display: inline-flex;
+  flex-direction: row-reverse;
+  justify-content: flex-end;
+  border: 0;
+  padding: 0;
+}
+
+.star-rating input {
+  position: absolute;
+  opacity: 0;
+}
+
+.star-rating label {
+  color: #ccc;
+  cursor: pointer;
+  font-size: 2.5rem;
+}
+
+.star-rating input:checked ~ label,
+.star-rating label:hover,
+.star-rating label:hover ~ label {
+  color: #f5b400;
+}
+
+.comment-rating {
+  font-size: 1.4rem;
+  letter-spacing: 0.1rem;
+}
+
+.comment-rating__filled {
+  color: #f5b400;
+}
+
+.comment-rating__empty {
+  color: #ccc;
+}
+
+.average-rating {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+}
+
+.average-rating__number {
+  font-size: 1.8rem;
+  color: #555;
+}
+
+.average-rating__stars {
+  display: inline-flex;
+  gap: 0.1rem;
+}
+
+.average-rating__star {
+  color: #ccc;
+  font-size: 1.8rem;
+  line-height: 1;
+}
+
+.average-rating__star {
+  background: linear-gradient(
+    90deg,
+    #f5b400 var(--fill),
+    #ccc var(--fill)
+  );
+  background-clip: text;
+  -webkit-background-clip: text;
+  color: transparent;
+}
 /*
  * This is a manifest file that'll be compiled into application.css.
  *

@@ -1,0 +1,5 @@
+<nav>
+  <%= link_to "新着順", path_for.call(request.query_parameters.except("comment_sort")) %>
+  <%= link_to "評価順", path_for.call(request.query_parameters.merge(comment_sort: "rating")) %>
+  <%= link_to "いいね数順", path_for.call(request.query_parameters.merge(comment_sort: "likes")) %>
+</nav>

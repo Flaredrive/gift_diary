@@ -19,6 +19,14 @@
         <h4>商品画像</h4>
         <%= f.file_field :image, accept: "image/*" %>
 
+        <h4>カテゴリタグ</h4>
+        <% CategoryTag.all.each do |category_tag| %>
+          <label>
+            <%= f.radio_button :category_tag_id, category_tag.id %>
+            <%= category_tag.name %>
+          </label>
+        <% end %>
+
         <%= f.submit '投稿' %>
       <% end %>
     </div>

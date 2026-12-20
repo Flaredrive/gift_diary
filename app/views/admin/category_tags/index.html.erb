@@ -1,2 +1,26 @@
-<h1>Admin::CategoryTags#index</h1>
-<p>Find me in app/views/admin/category_tags/index.html.erb</p>
+<%= form_with model: @category_tag, url: admin_category_tags_path do |f| %>
+  <% if @category_tag.errors.any? %>
+    <div id="error_explanation">
+      <h2><%= pluralize(@category_tag.errors.count, "error") %> prohibited this user from being saved:</h2>
+      <ul>
+        <% @category_tag.errors.full_messages.each do |msg| %>
+          <li><%= msg %></li>
+        <% end %>
+      </ul>
+    </div>
+  <% end %>
+  <h4>新規カテゴリタグ名</h4>
+  <%= f.text_field :name %>
+  <%= f.submit '追加' %>
+<% end %>
+
+<h4>カテゴリタグ一覧</h4>
+<% @category_tags.each do |category_tag| %>
+  <%= category_tag.id %>
+  <%= link_to category_tag.name, admin_category_tag_path(category_tag), style: "font-size: 24px; margin-right: 3rem;" %>
+  <% if category_tag.id != 1 %>
+    <%= link_to "タグ名編集", edit_admin_category_tag_path(category_tag) %>
+    <%= link_to "タグ削除", admin_category_tag_path(category_tag), data: { turbo_method: :delete, turbo_confirm: "本当に削除しますか？" } %>
+  <% end %>
+    <br>
+<% end %>

@@ -1,0 +1,38 @@
+<h2><%= post.name %></h2>
+
+<% if admin %>
+  <%= post.post_likes.count %> いいね
+<% else %>
+  <%= render "public/post_likes/btn", post: post %>
+<% end %>
+
+<%= render "shared/post_ratings", post: post %>
+
+<div class="d-flex align-items-start gap-3">
+  <%= image_tag url_for(post.image), size: "200x200" %>
+
+  <div class="d-flex flex-column align-items-start">
+    <div class="mb-5">
+      投稿したユーザー：
+      <% if admin %>
+        <%= link_to post.user.name, admin_user_path(post.user) %>
+      <% else %>
+        <%= link_to post.user.name, user_path(post.user) %>
+      <% end %>
+    </div>
+
+    <% if !admin && authenticated? %>
+      <%= render "public/comments/form", post: post, comment: comment %>
+    <% end %>
+
+    <% if admin %>
+      <%= link_to "ポスト編集", edit_admin_post_path(post) %>
+      <%= link_to "ポスト削除", admin_post_path(post),
+            data: { turbo_method: :delete, turbo_confirm: "本当に削除しますか？" } %>
+    <% elsif authenticated? && post.user == Current.user %>
+      <%= link_to "ポスト編集", edit_post_path(post) %>
+      <%= link_to "ポスト削除", post_path(post),
+            data: { turbo_method: :delete, turbo_confirm: "本当に削除しますか？" } %>
+    <% end %>
+  </div>
+</div>

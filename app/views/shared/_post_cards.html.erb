@@ -1,0 +1,26 @@
+<div class="row">
+  <% posts.each do |post| %>
+    <div class="col-12 col-sm-6 col-md-4 mb-4">
+      <div class="card h-100">
+        <%= image_tag url_for(post.image), class: "card-img-top", size: "200x200" %>
+
+        <div class="card-body">
+          <h5 class="card-title">
+            <%= link_to post.name, post_path_for.call(post) %>
+          </h5>
+
+          <% if admin %>
+            <p>
+              <i class="fas fa-heart" aria-hidden="true" style="color: red;"></i>
+              <%= post.post_likes.count %> いいね
+            </p>
+          <% else %>
+            <%= render "public/post_likes/btn", post: post %>
+          <% end %>
+
+          <%= render "shared/post_ratings", post: post %>
+        </div>
+      </div>
+    </div>
+  <% end %>
+</div>

@@ -1,10 +1,11 @@
 class Admin::ApplicationController < ActionController::Base
+  layout "admin"
   include Admin::Authentication
 
   private
 
   def after_authentication_url
-    admin_dashboards_path # 管理者用ダッシュボードのパス
+    admin_root_path
   end
 
   def after_logout_url

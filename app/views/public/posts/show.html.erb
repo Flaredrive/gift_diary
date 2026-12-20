@@ -1,17 +1,9 @@
-<h2><%= @post.name %></h2>
+<div style="max-width: 800px; margin: 0 auto;">
+  <%# admin: false の場合、post_summary内にコメント投稿フォームも表示する %>
+  <%= render "shared/post_summary", post: @post, admin: false, comment: @comment %>
 
-<div class="d-flex align-items-start gap-3">
-  <%= image_tag url_for(@post.image), size: "200x200" %>
-
-  <div class="d-flex flex-column align-items-start ">
-    <div class="mb-5">
-      投稿したユーザー：
-      <%= link_to @post.user.name, user_path(@post.user) %>
-    </div>
-
-    <% if authenticated? && @user == Current.user %>
-      <%= link_to "ポスト編集", edit_post_path(@post) %>
-      <%= link_to "ポスト削除", post_path(@post), data: { turbo_method: :delete, turbo_confirm: "本当に削除しますか？" } %>
-    <% end %>
-  </div>
+  <h4>コメント一覧</h4>
+  <%= render "shared/comment_filters", form_url: post_path(@post) %>
+  <%= render "shared/comment_sort_links", path_for: ->(query) { post_path(@post, query) } %>
+  <%= render "shared/comments", comments: @comments, post: @post, admin: false %>
 </div>

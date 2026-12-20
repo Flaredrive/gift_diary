@@ -1,0 +1,11 @@
+<% if authenticated? && comment.liked_by?(Current.user) %>
+  <%= link_to comment_comment_like_path(comment), data: { turbo_method: :delete } do %>
+    <i class="fas fa-heart" aria-hidden="true" style="color: red;"></i>
+    <%= comment.comment_likes.count %> いいね
+  <% end %>
+<% else %>
+  <%= link_to comment_comment_like_path(comment), data: { turbo_method: :post } do %>
+    <i class="fas fa-heart" aria-hidden="true"></i>
+    <%= comment.comment_likes.count %> いいね
+  <% end %>
+<% end %>

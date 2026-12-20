@@ -1,0 +1,18 @@
+<% average = post.comments.average(:rating)&.to_f %>
+
+<% if average %>
+  <div class="average-rating">
+    <span class="average-rating__stars" role="img" aria-label="5つ中<%= number_with_precision(average, precision: 1) %>の評価">
+      <% 5.times do |i| %>
+        <% fill = [[average - i, 0].max, 1].min * 100 %>
+        <span class="average-rating__star" style="--fill: <%= fill %>%">★</span>
+      <% end %>
+    </span>
+
+    <span class="average-rating__number">
+      <%= number_with_precision(average, precision: 1) %>
+    </span>
+  </div>
+<% else %>
+  <p>まだ評価がありません</p>
+<% end %>

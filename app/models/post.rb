@@ -8,4 +8,9 @@ class Post < ApplicationRecord
 
   validates :name, presence: true
   validates :image, presence: true
+
+  def liked_by?(user)
+    post_likes.exists?(user_id: user.id)
+  end
+
 end

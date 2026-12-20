@@ -1,0 +1,11 @@
+<h2><%= @gender_tag.name %>　タグのコメント一覧</h2>
+<ul>
+  <% @gender_tag.comments.each do |comment| %>
+    <li>
+      <%= image_tag url_for(comment.post.image), size: "100x100" %>
+      <%= link_to comment.post.name, admin_post_path(comment.post) %>
+      <%= comment.body %>
+    </li>
+
+  <% end %>
+</ul>

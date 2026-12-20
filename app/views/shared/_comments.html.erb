@@ -1,0 +1,40 @@
+<% comments.each do |comment| %>
+  <div class="mb-3">
+    <small>
+      <div class="comment-rating"
+           aria-label="5つ中<%= comment.rating %>の評価">
+        <span class="comment-rating__filled"><%= "★" * comment.rating %></span><span class="comment-rating__empty"><%= "☆" * (5 - comment.rating) %></span>
+      </div>
+
+      投稿者：
+      <% if admin %>
+        <%= link_to comment.user.name, admin_user_path(comment.user) %>
+      <% else %>
+        <%= link_to comment.user.name, user_path(comment.user) %>
+      <% end %>
+
+      関係タグ：<%= comment.relationship_tag&.name || "未設定" %>
+      貰った本人：<%= comment.gender_tag&.name || "未設定" %>
+      貰った月：<%= comment.month == 13 ? "未設定" : "#{comment.month}月" %>
+    </small>
+
+    <p style="font-size: 2em;"><%= comment.body %></p>
+
+    <% if admin %>
+      <%= comment.comment_likes.count %> いいね
+      <%= link_to "コメント編集", edit_admin_post_comment_path(post, comment) %>
+      <%= link_to "コメント削除",
+                  admin_post_comment_path(post, comment),
+                  data: { turbo_method: :delete, turbo_confirm: "本当に削除しますか？" } %>
+    <% else %>
+      <%= render "public/comment_likes/btn", comment: comment %>
+
+      <% if authenticated? && comment.user == Current.user %>
+        <%= link_to "コメント編集", edit_post_comment_path(post, comment) %>
+        <%= link_to "コメント削除",
+                    post_comment_path(post, comment),
+                    data: { turbo_method: :delete, turbo_confirm: "本当に削除しますか？" } %>
+      <% end %>
+    <% end %>
+  </div>
+<% end %>
