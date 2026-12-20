@@ -1,0 +1,11 @@
+<% if authenticated? && post.liked_by?(Current.user) %>
+  <%= link_to post_post_like_path(post), data: { turbo_method: :delete } do %>
+    <i class="fas fa-heart" aria-hidden="true" style="color: red;"></i>
+    <%= post.post_likes.count %> いいね
+  <% end %>
+<% else %>
+  <%= link_to post_post_like_path(post), data: { turbo_method: :post } do %>
+    <i class="fas fa-heart" aria-hidden="true"></i>
+    <%= post.post_likes.count %> いいね
+  <% end %>
+<% end %>

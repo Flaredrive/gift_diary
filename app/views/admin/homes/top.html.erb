@@ -1,2 +1,13 @@
-<h1>Admin::Homes#top</h1>
-<p>Find me in app/views/admin/homes/top.html.erb</p>
+<div style="max-width: 800px; margin: 0 auto;">
+  <%= button_to "ログアウト", admin_session_path, method: :delete %>
+  <h3>タグ管理</h3>
+  <%= link_to "カテゴリタグ", admin_category_tags_path %><br>
+  <%= link_to "性別タグ", admin_gender_tags_path %><br>
+  <%= link_to "関係タグ", admin_relationship_tags_path %>
+  <h3>投稿管理</h3>
+  <%= link_to "投稿一覧", admin_posts_path %>
+  <h3>コメント管理</h3>
+  <%= link_to "コメント一覧", admin_all_comments_path %>
+  <h3>ユーザー管理</h3>
+  <%= link_to "ユーザー一覧", admin_users_path %>
+</div>

@@ -1,0 +1,9 @@
+<h2><%= @category_tag.name %></h2>
+<ul>
+  <% @category_tag.posts.each do |post| %>
+    <li>
+      <%= image_tag url_for(post.image), size: "100x100" %>
+      <%= link_to post.name, admin_post_path(post) %>
+    </li>
+  <% end %>
+</ul>

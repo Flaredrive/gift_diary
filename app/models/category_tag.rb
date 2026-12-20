@@ -1,3 +1,5 @@
 class CategoryTag < ApplicationRecord
-  has_many :post
+  has_many :posts, dependent: :destroy
+
+  validates :name, presence: true
 end

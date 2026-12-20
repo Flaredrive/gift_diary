@@ -1,0 +1,55 @@
+<%= form_with model: [post, comment] do |f| %>
+  <% if comment.errors.any? %>
+    <ul>
+      <% comment.errors.full_messages.each do |message| %>
+        <li><%= message %></li>
+      <% end %>
+    </ul>
+  <% end %>
+
+  <fieldset class="star-rating">
+    <% 5.downto(1) do |n| %>
+      <%= f.radio_button :rating, n,
+            id: "comment_rating_#{n}",
+            required: true %>
+      <%= f.label "rating_#{n}", "★",
+            aria: { label: "#{n}つ星" } %>
+    <% end %>
+  </fieldset>
+
+  <h5>関係タグ</h5>
+  <% RelationshipTag.all.each do |relationship_tag| %>
+    <label>
+      <%= f.radio_button :relationship_tag_id, relationship_tag.id %>
+      <%= relationship_tag.name %>
+    </label>
+  <% end %>
+
+  <h5>貰った本人は</h5>
+  <% GenderTag.all.each do |gender_tag| %>
+    <label>
+      <%= f.radio_button :gender_tag_id, gender_tag.id %>
+      <%= gender_tag.name %>
+    </label>
+  <% end %>
+
+  <h5>何月に貰った？</h5>
+  <fieldset>
+    <% (1..12).each do |month| %>
+      <%= f.radio_button :month, month,
+            id: "comment_month_#{month}" %>
+      <%= f.label "month_#{month}", "#{month}月" %>
+      <% if month == 6 %><br><% end %>
+    <% end %>
+
+    <%= f.radio_button :month, 13, id: "comment_month_unset" %>
+    <%= f.label "month_unset", "未設定" %>
+  </fieldset>
+
+  <div>
+    <%= f.label :body, "コメント" %>
+    <%= f.text_area :body, rows: 4 %>
+  </div>
+
+  <%= f.submit "コメントを投稿" %>
+<% end %>

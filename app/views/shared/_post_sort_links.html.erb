@@ -1,0 +1,6 @@
+<nav>
+  <%= link_to "新着順", path_for.call(request.query_parameters.merge(sort: nil)) %>
+  <%= link_to "評価順", path_for.call(request.query_parameters.merge(sort: "rating")) %>
+  <%= link_to "コメント数順", path_for.call(request.query_parameters.merge(sort: "comments")) %>
+  <%= link_to "いいね数順", path_for.call(request.query_parameters.merge(sort: "likes")) %>
+</nav>

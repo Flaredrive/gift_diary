@@ -1,2 +1,17 @@
-<h1>Admin::Users#index</h1>
-<p>Find me in app/views/admin/users/index.html.erb</p>
+<h1>ユーザー一覧</h1>
+<% @users.each do |user| %>
+  <%= user.id %>
+  <% if user.image.attached? %>
+    <%= image_tag url_for(user.image), size: "100x100", class: "rounded-circle" %>
+  <% else %>
+    <%= image_tag "default_user_icon.png", size: "100x100", class: "rounded-circle" %>
+  <% end %>
+
+  <%= link_to user.name, admin_user_path(user) %>
+  <% if user.is_active %>
+    アクティブ
+  <% else %>
+    退会済み
+  <% end %>
+  <br>
+<% end %>

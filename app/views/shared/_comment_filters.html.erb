@@ -1,0 +1,41 @@
+<%= form_with url: form_url, method: :get do |form| %>
+  <%= form.hidden_field :sort, value: params[:sort] %>
+
+  <details>
+    <summary>絞り込み</summary>
+    <p>関係タグ</p>
+    <%= form.radio_button :relationship_tag_id, "", checked: params[:relationship_tag_id].blank? %>
+    <%= form.label :relationship_tag_id, "すべて" %>
+
+    <% RelationshipTag.all.each do |tag| %>
+      <%= form.radio_button :relationship_tag_id, tag.id, checked: params[:relationship_tag_id] == tag.id.to_s, id: "relationship_tag_#{tag.id}" %>
+      <%= form.label "relationship_tag_#{tag.id}", tag.name %>
+    <% end %>
+
+
+
+    <p>貰った本人は</p>
+    <%= form.radio_button :gender_tag_id, "", checked: params[:gender_tag_id].blank? %>
+    <%= form.label :gender_tag_id, "すべて" %>
+
+    <% GenderTag.all.each do |tag| %>
+      <%= form.radio_button :gender_tag_id, tag.id, checked: params[:gender_tag_id] == tag.id.to_s, id: "gender_tag_#{tag.id}" %>
+      <%= form.label "gender_tag_#{tag.id}", tag.name %>
+    <% end %>
+
+
+
+    <p>貰った月</p>
+    <%= form.radio_button :month, "", id: "month_all", checked: params[:month].blank? %>
+    <%= form.label "month_all", "すべて" %>
+
+    <% (1..12).each do |month| %>
+      <%= form.radio_button :month, month, id: "month_#{month}", checked: params[:month] == month.to_s %>
+      <%= form.label "month_#{month}", "#{month}月" %>
+    <% end %>
+
+    <%= form.radio_button :month, 13, id: "month_unset", checked: params[:month] == "13" %>
+    <%= form.label "month_unset", "未設定" %>
+  </details>
+  <%= form.submit "絞り込む" %>
+<% end %>

@@ -1,2 +1,44 @@
-<h1>Admin::Comments#edit</h1>
-<p>Find me in app/views/admin/comments/edit.html.erb</p>
+<h2>コメント編集</h2>
+<h3><%= @post.name %></h3>
+<%= image_tag url_for(@post.image), size: "150x150" %>
+
+<%= form_with model: [:admin, @post, @comment] do |f| %>
+  <% if @comment.errors.any? %>
+    <div id="error_explanation">
+      <h2><%= pluralize(@comment.errors.count, "error") %> prohibited this user from being saved:</h2>
+      <ul>
+          <% @comment.errors.full_messages.each do |msg| %>
+            <li><%= msg %></li>
+          <% end %>
+      </ul>
+    </div>
+  <% end %>
+
+  <fieldset class="star-rating">
+    <% 5.downto(1) do |n| %>
+      <%= f.radio_button :rating, n, id: "comment_rating_#{n}", required: true %>
+      <%= f.label "rating_#{n}", "★", aria: { label: "#{n}つ星" } %>
+    <% end %>
+  </fieldset>
+
+  <h5>関係タグ</h5>
+  <% RelationshipTag.all.each do |relationship_tag| %>
+    <label>
+      <%= f.radio_button :relationship_tag_id, relationship_tag.id %>
+      <%= relationship_tag.name %>
+    </label>
+  <% end %>
+
+  <h5>貰った本人は</h5>
+  <% GenderTag.all.each do |gender_tag| %>
+    <label>
+      <%= f.radio_button :gender_tag_id, gender_tag.id %>
+      <%= gender_tag.name %>
+    </label>
+  <% end %>
+
+  <h4>コメント</h4>
+  <%= f.text_field :body %>
+  <%= f.submit '保存' %>
+
+<% end %>

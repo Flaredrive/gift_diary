@@ -1,2 +1,8 @@
-<h1>Admin::Posts#show</h1>
-<p>Find me in app/views/admin/posts/show.html.erb</p>
+<div style="max-width: 800px; margin: 0 auto;">
+  <%= render "shared/post_summary", post: @post, admin: true, comment: nil %>
+
+  <h4>コメント一覧</h4>
+  <%= render "shared/comment_filters", form_url: admin_post_path(@post) %>
+  <%= render "shared/comment_sort_links", path_for: ->(query) { admin_post_path(@post, query) } %>
+  <%= render "shared/comments", comments: @comments, post: @post, admin: true %>
+</div>

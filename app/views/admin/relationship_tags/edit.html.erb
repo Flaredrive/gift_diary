@@ -1,2 +1,18 @@
-<h1>Admin::RelationshipTags#edit</h1>
-<p>Find me in app/views/admin/relationship_tags/edit.html.erb</p>
+<%= form_with model: [:admin, @relationship_tag] do |f| %>
+  <% if @relationship_tag.errors.any? %>
+    <div id="error_explanation">
+      <h2><%= pluralize(@relationship_tag.errors.count, "error") %> prohibited this user from being saved:</h2>
+      <ul>
+          <% @relationship_tag.errors.full_messages.each do |msg| %>
+            <li><%= msg %></li>
+          <% end %>
+      </ul>
+    </div>
+  <% end %>
+
+  <h4>関係タグ名</h4>
+  <%= f.text_field :name %>
+
+  <%= f.submit '保存' %>
+  
+<% end %>
